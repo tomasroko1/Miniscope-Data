@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<toolbox tool_path="/miniscope/pipeline/galaxy">
+    <section id="miniscope" name="Miniscope">
+        <tool file="preparar_tablas.xml"/>
+        <tool file="resumir_ensembles.xml"/>
+        <tool file="fuentes_mapas.xml"/>
+        <tool file="generar_mapas.xml"/>
+        <tool file="mapas_main_source.xml"/>
+        <tool file="mapas_main_batch.xml"/>
+        <tool file="mapas_merged_batch.xml"/>
+        <tool file="generar_s.xml"/>
+        <tool file="ensembles_desde_s.xml"/>
+    </section>
+</toolbox>

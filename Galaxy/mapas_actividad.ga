@@ -1,0 +1,89 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "Miniscope · Mapas de actividad",
+  "annotation": "Genera mapas de las cuatro fases de R005 T1. Las fuentes del NAS quedan visibles como salida del primer paso.",
+  "tags": [
+    "Miniscope",
+    "CaliAli"
+  ],
+  "steps": {
+    "0": {
+      "id": 0,
+      "label": "Fuentes · R005 T1",
+      "name": "Fuentes de mapas",
+      "type": "tool",
+      "tool_id": "miniscope_fuentes_mapas",
+      "content_id": "miniscope_fuentes_mapas",
+      "tool_version": "0.1.0",
+      "tool_state": "{}",
+      "input_connections": {},
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "source",
+          "type": "json"
+        }
+      ],
+      "position": {
+        "left": 40,
+        "top": 100
+      },
+      "workflow_outputs": [
+        {
+          "label": "Fuentes del NAS",
+          "output_name": "source"
+        }
+      ]
+    },
+    "1": {
+      "id": 1,
+      "label": "Generar mapas",
+      "name": "Generar mapas de actividad",
+      "type": "tool",
+      "tool_id": "miniscope_generar_mapas",
+      "content_id": "miniscope_generar_mapas",
+      "tool_version": "0.1.0",
+      "tool_state": "{\"source\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"signal\":\"\\\"original\\\"\",\"selection\":\"\\\"one\\\"\",\"neuron\":\"22\"}",
+      "input_connections": {
+        "source": {
+          "id": 0,
+          "output_name": "source"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "figura",
+          "type": "png"
+        },
+        {
+          "name": "mapas",
+          "type": "zip"
+        },
+        {
+          "name": "provenance",
+          "type": "json"
+        }
+      ],
+      "position": {
+        "left": 325,
+        "top": 100
+      },
+      "workflow_outputs": [
+        {
+          "label": "Vista previa",
+          "output_name": "figura"
+        },
+        {
+          "label": "Mapas de actividad",
+          "output_name": "mapas"
+        },
+        {
+          "label": "Parámetros y rutas",
+          "output_name": "provenance"
+        }
+      ]
+    }
+  }
+}

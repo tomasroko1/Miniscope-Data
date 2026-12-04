@@ -1,0 +1,5 @@
+{
+  "data_dir": "/mnt/NAS/Miniscopes/Reg_CA1/DataBase",
+  "animals": ["R004", "R005", "R006"],
+  "fields": ["pos.x", "pos.y", "act.t", "act.C", "act.S"]
+}

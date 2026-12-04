@@ -1,0 +1,117 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "Miniscope · Resumen de ensembles",
+  "annotation": "Prepara las tablas de una sesión de Stoixeion y genera un informe por fase de sus ensembles.",
+  "tags": [
+    "Miniscope",
+    "Stoixeion"
+  ],
+  "steps": {
+    "0": {
+      "id": 0,
+      "label": "Detección por fase",
+      "name": "Input dataset",
+      "type": "data_input",
+      "tool_id": null,
+      "tool_version": null,
+      "tool_state": "{\"name\":\"Detección por fase\"}",
+      "input_connections": {},
+      "inputs": [],
+      "outputs": [],
+      "position": {
+        "left": 60,
+        "top": 75
+      },
+      "workflow_outputs": []
+    },
+    "1": {
+      "id": 1,
+      "label": "Actividad de grupos",
+      "name": "Input dataset",
+      "type": "data_input",
+      "tool_id": null,
+      "tool_version": null,
+      "tool_state": "{\"name\":\"Actividad de grupos\"}",
+      "input_connections": {},
+      "inputs": [],
+      "outputs": [],
+      "position": {
+        "left": 60,
+        "top": 235
+      },
+      "workflow_outputs": []
+    },
+    "2": {
+      "id": 2,
+      "name": "Preparar tablas",
+      "type": "tool",
+      "tool_id": "miniscope_preparar_tablas",
+      "content_id": "miniscope_preparar_tablas",
+      "tool_version": "0.1.0",
+      "tool_state": "{\"fases\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"actividad\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\"}",
+      "input_connections": {
+        "fases": {
+          "id": 0,
+          "output_name": "output"
+        },
+        "actividad": {
+          "id": 1,
+          "output_name": "output"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fases_preparadas",
+          "type": "csv"
+        },
+        {
+          "name": "actividad_preparada",
+          "type": "csv"
+        }
+      ],
+      "position": {
+        "left": 335,
+        "top": 130
+      },
+      "workflow_outputs": []
+    },
+    "3": {
+      "id": 3,
+      "name": "Resumir ensembles",
+      "type": "tool",
+      "tool_id": "miniscope_resumir_ensembles",
+      "content_id": "miniscope_resumir_ensembles",
+      "tool_version": "0.1.0",
+      "tool_state": "{\"fases\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"actividad\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"senal\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\"}",
+      "input_connections": {
+        "fases": {
+          "id": 2,
+          "output_name": "fases_preparadas"
+        },
+        "actividad": {
+          "id": 2,
+          "output_name": "actividad_preparada"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "informe",
+          "type": "txt"
+        }
+      ],
+      "position": {
+        "left": 660,
+        "top": 130
+      },
+      "workflow_outputs": [
+        {
+          "label": "Informe de ensembles",
+          "output_name": "informe"
+        }
+      ]
+    }
+  }
+}

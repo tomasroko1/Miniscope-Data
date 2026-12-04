@@ -1,0 +1,23 @@
+<tool id="miniscope_main_map_source" name="Fuente de mapas en NAS" version="1.0.0" profile="24.0">
+    <description>registra la ubicación y versión del cargador</description>
+    <command detect_errors="exit_code"><![CDATA[
+        cp '$__tool_directory__/mapas_main_${kind}.json' '$source'
+    ]]></command>
+    <inputs>
+        <param name="kind" type="select" label="Fuente">
+            <option value="tracking">Posición XY · DataBase</option>
+            <option value="calcium">Trazas CaliAli · GDi</option>
+            <option value="merged">Merged · posición y calcio</option>
+        </param>
+    </inputs>
+    <outputs><data name="source" format="json" label="Origen en el NAS"/></outputs>
+    <help><![CDATA[
+Posición XY: /mnt/NAS/Miniscopes/Reg_CA1/DataBase
+
+Trazas CaliAli: /mnt/NAS/Miniscopes/Reg_CA1/GDi
+
+Archivos merged de posición y calcio: /mnt/NAS/Miniscopes/Reg_CA1/DataBase
+
+El resultado incluye el enlace al cargador de la fuente en GitHub.
+    ]]></help>
+</tool>

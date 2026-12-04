@@ -157,7 +157,6 @@ ${PYTHON} -c "import h5py; print('h5py: ' + h5py.__version__)"
 echo "=========================================================="
 
 DATA_DIR="/mnt/NAS/Miniscopes/Reg_CA1/DataBase"
-CALIALI_DIR="/mnt/NAS/Miniscopes/Reg_CA1/GDi"
 
 # Detectar si el usuario especificó --signal, --run-name o --out-dir en los argumentos
 RUN_NAME="${RUN_NAME:-}"
@@ -178,7 +177,7 @@ done
 if [ -n "${CUSTOM_OUT}" ]; then
     OUT_DIR="${CUSTOM_OUT}"
 else
-    BASE_NAME="Mapas_por_tipo_caliali"
+    BASE_NAME="Mapas_por_tipo_merged"
     if [ "${SIGNAL}" != "S" ]; then
         BASE_NAME="${BASE_NAME}_${SIGNAL}"
     fi
@@ -188,8 +187,7 @@ else
     OUT_DIR="${REPO_DIR}/results/${BASE_NAME}"
 fi
 
-echo "Data (tracking):   ${DATA_DIR}"
-echo "CaliAli (senales): ${CALIALI_DIR}"
+echo "Merged (posicion y calcio): ${DATA_DIR}"
 echo "Senal elegida:     ${SIGNAL}"
 if [ -n "${RUN_NAME}" ]; then
     echo "Nombre corrida:    ${RUN_NAME}"
@@ -203,18 +201,10 @@ mkdir -p "${OUT_DIR}"
 echo ">> Ejecutando run_batch.py..."
 ${PYTHON} run_batch.py \
     --data-dir "${DATA_DIR}" \
-    --caliali-dir "${CALIALI_DIR}" \
+    --merged-input \
     --out-dir "${OUT_DIR}" "$@"
 
-# 2. Diagnóstico visual para sesiones excluidas (R004-XsS-CNO y R005-XsS-VEH)
-if [ -f "${REPO_DIR}/generar_diagnostico_dlc_excluidos.py" ]; then
-    echo ">> Ejecutando diagnostico de sesiones excluidas..."
-    ${PYTHON} "${REPO_DIR}/generar_diagnostico_dlc_excluidos.py" \
-        --data-dir "${DATA_DIR}" \
-        --out-dir "${OUT_DIR}"
-fi
-
-# 3. Limpieza de directorios vacíos que hayan quedado
+# Limpiar los directorios vacíos de la salida.
 find "${OUT_DIR}" -type d -empty -delete 2>/dev/null || true
 
 echo "=========================================================="

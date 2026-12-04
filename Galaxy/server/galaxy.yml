@@ -1,0 +1,23 @@
+galaxy:
+  brand: Miniscope
+  data_dir: /state
+  cache_dir: /state/cache
+  tool_data_path: /state/tool-data
+  tool_data_table_config_path: /state/tool_data_tables.xml
+  file_path: /state/files
+  job_working_directory: /state/jobs
+  tool_config_file:
+    - /state/tool_conf.xml
+    - /miniscope/pipeline/galaxy/tool_conf.xml
+  job_config_file: /miniscope/pipeline/galaxy/server/job_conf.yml
+  static_enabled: true
+  static_dir: /galaxy/static
+  require_login: true
+  allow_user_creation: false
+  enable_celery_tasks: false
+  conda_auto_init: false
+  conda_auto_install: false
+  enable_mulled_containers: false
+  involucro_auto_init: false
+  debug: false
+  verbose: false

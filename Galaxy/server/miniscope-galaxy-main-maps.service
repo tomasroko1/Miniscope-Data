@@ -1,0 +1,12 @@
+[Unit]
+Description=Batch de mapas de Miniscope-Data para Galaxy
+
+[Service]
+ExecStart=/mnt/NAS/Tomas/Miniscope-Data/temp/ensembles_caliali_20261105/env/bin/python /mnt/NAS/Tomas/Miniscope-Data/Galaxy/production_maps.py worker %h/.local/share/miniscope-galaxy/state/map-batch.sock
+Restart=on-failure
+RestartSec=3
+UMask=0077
+Environment=MPLBACKEND=Agg
+
+[Install]
+WantedBy=default.target

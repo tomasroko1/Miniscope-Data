@@ -1,0 +1,11 @@
+[Unit]
+Description=Galaxy para los flujos del laboratorio
+
+[Service]
+EnvironmentFile=-%h/.local/share/miniscope-galaxy/state/listener.env
+ExecStart=/bin/bash -c 'exec /bin/bash "$1" >>"$2" 2>&1' -- /mnt/NAS/Tomas/Miniscope-Data/Galaxy/server/start.sh %h/.local/share/miniscope-galaxy/state/server.log
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

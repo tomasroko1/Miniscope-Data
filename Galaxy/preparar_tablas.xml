@@ -1,0 +1,19 @@
+<tool id="miniscope_preparar_tablas" name="Preparar tablas" version="0.1.0" profile="24.0">
+    <description>de una sesión de Stoixeion</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/galaxy_steps.py' preparar
+            --entradas '$entradas' --salidas '$fases_preparadas' '$actividad_preparada'
+    ]]></command>
+    <configfiles>
+        <inputs name="entradas" data_style="paths"/>
+    </configfiles>
+    <inputs>
+        <param name="fases" type="data" format="csv" label="Detección por fase"/>
+        <param name="actividad" type="data" format="csv" label="Actividad de grupos"/>
+    </inputs>
+    <outputs>
+        <data name="fases_preparadas" format="csv" label="Fases preparadas"/>
+        <data name="actividad_preparada" format="csv" label="Actividad preparada"/>
+    </outputs>
+    <help>Comprueba que ambas tablas pertenezcan a la misma sesión y las prepara para el informe.</help>
+</tool>

@@ -1,0 +1,51 @@
+<tool id="miniscope_generar_s" name="Generar S y figura" version="0.1.0" profile="24.0">
+    <description>FOOPSI sobre C_raw de CaliAli</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/s_ensembles.py' deconvolve '$config' '$reference' '$preview'
+    ]]></command>
+    <configfiles><inputs name="config" data_style="paths"/></configfiles>
+    <inputs>
+        <param name="animal" type="select" label="Animal">
+            <option value="R004">R004</option>
+            <option value="R005" selected="true">R005</option>
+            <option value="R006">R006</option>
+        </param>
+        <param name="model" type="select" label="Modelo temporal">
+            <option value="ar1">FOOPSI AR(1)</option>
+            <option value="ar2" selected="true">FOOPSI AR(2)</option>
+        </param>
+        <param name="smin" type="float" label="smin" min="-10" max="-1" value="-3"/>
+    </inputs>
+    <outputs>
+        <data name="reference" format="json" label="Vectores S en el NAS"/>
+        <data name="preview" format="png" label="Comparación de trazas de Sample"/>
+    </outputs>
+    <help><![CDATA[
+Usa las cuatro fases del primer día con objetos. La figura compara C_raw, S original y S nueva para una neurona.
+
+Código que ejecuta esta caja
+============================
+
+La lógica de Galaxy está en la función deconvolve del adaptador del clúster::
+
+    /mnt/NAS/Tomas/Miniscope-Data/Galaxy/s_ensembles.py
+
+El adaptador copia este script MATLAB y le aplica el modelo y smin de la corrida::
+
+    /mnt/NAS/Tomas/Miniscope-Data/temp/redeconvolucion_caliali_codigo_20261113/redeconvolucion.m
+
+La función de CaliAli que deconvoluciona está en::
+
+    /mnt/NAS/MATLAB/common_functions/CaliAli-main/Postprocessing/postprocessDeconvolvedTraces.m
+    /mnt/NAS/MATLAB/common_functions/CaliAli-main/CNMF-e/OASIS_matlab/deconvolveCa.m
+
+Versiones públicas de referencia:
+
+- `CaliAli · postprocessDeconvolvedTraces.m <https://github.com/CaliAli-PV/CaliAli/blob/main/Postprocessing/postprocessDeconvolvedTraces.m>`__
+- `OASIS MATLAB · deconvolveCa.m <https://github.com/zhoupc/OASIS_matlab/blob/master/deconvolveCa.m>`__
+
+La revisión exacta de las copias instaladas no está fijada por estos enlaces. El adaptador del clúster aún no está publicado en main.
+
+En el historial, abrir **Vectores S en el NAS**. El campo source apunta al MAT original y vectors al nuevo traces.mat. Junto a ese archivo se conservan el script MATLAB que efectivamente se ejecutó y deconvolucion.log.
+    ]]></help>
+</tool>

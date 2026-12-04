@@ -1,0 +1,34 @@
+<tool id="miniscope_main_map_batch" name="Batch de mapas de actividad espacial" version="1.0.0" profile="24.0">
+    <description>ejecuta el batch documentado de Miniscope-Data</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/production_maps.py' client
+            '$config' mapas_png
+    ]]></command>
+    <configfiles><inputs name="config" data_style="paths"/></configfiles>
+    <inputs>
+        <param name="tracking" type="data" format="json" label="Posición XY · DataBase"/>
+        <param name="calcium" type="data" format="json" label="Trazas CaliAli · GDi"/>
+        <param name="signal" type="select" label="Señal">
+            <option value="S">S</option>
+            <option value="C_raw">C_raw</option>
+            <option value="C">C</option>
+        </param>
+        <param name="animal" type="text" label="Animal" value="R005" optional="true" help="Vacío corre todos los animales."/>
+        <param name="session" type="text" label="Archivo de sesión" value="2026_06_19_merged.mat" optional="true" help="Vacío corre todas las sesiones del animal elegido. Para el lote general dejá ambos campos vacíos."/>
+        <param name="output_folder" type="text" optional="true" label="Carpeta de salida en el NAS" help="Ruta relativa dentro de /mnt/NAS/Tomas/Miniscope-Data/results. Si queda vacío, se usa results."/>
+        <param name="run_name" type="text" optional="true" label="Nombre de la corrida" value="mapas" help="Se usa para nombrar una subcarpeta nueva dentro del destino elegido."/>
+    </inputs>
+    <outputs>
+        <collection name="mapas" type="list" format="png" label="Mapas PNG por neurona">
+            <discover_datasets pattern="(?P&lt;designation&gt;.+)\.png" format="png" directory="mapas_png"/>
+        </collection>
+    </outputs>
+    <help><![CDATA[
+Código versionado: `https://github.com/tomasroko1/Miniscope-Data/blob/9b095169037c47b7f062f303e55df4808c2d8c22/run_caliali_batch.sh`__.
+
+En Galaxy, la colección permite abrir cada mapa PNG por separado.
+La carpeta elegida en el NAS conserva las figuras originales, el log y la procedencia.
+
+__ https://github.com/tomasroko1/Miniscope-Data/blob/9b095169037c47b7f062f303e55df4808c2d8c22/run_caliali_batch.sh
+    ]]></help>
+</tool>

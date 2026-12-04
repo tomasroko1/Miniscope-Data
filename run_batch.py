@@ -193,21 +193,43 @@ def _process_local_only(animal, subsessions, session_out, phase_names, signal_na
     )
 
 
+MERGED_ANIMALS = {"R004", "R005", "R006"}
+
+
 def process_session(animal, session_file, data_dir=None, out_dir="results",
                     category_parts=None, caliali_dir=None, overwrite=False,
-                    signal_name="S"):
+                    signal_name="S", merged_input=False):
     print("Procesando {} - {} (signal={})...".format(animal, session_file, signal_name), flush=True)
-    data = load_session(animal, session_file, data_dir=data_dir)
+    data = load_session(animal, session_file, data_dir=data_dir,
+                        signal_name=signal_name if merged_input else "S")
     session_out = os.path.join(
         out_dir, animal, *(category_parts or ("Otros",)),
         session_file.replace(".mat", ""),
     )
-    os.makedirs(session_out, exist_ok=True)
     subsessions = [data] if data["type"] == "simple" else data["subsessions"]
     day_name = str(getattr(data.get("sess"), "day_name", ""))
     phases = _phase_names(day_name, len(subsessions))
 
-    used_caliali = False
+    used_caliali = merged_input
+    if merged_input:
+        if animal not in MERGED_ANIMALS or not session_file.endswith("_merged.mat"):
+            raise ValueError("La entrada debe ser un merged actualizado de R004, R005 o R006.")
+        n_cells = subsessions[0]["n_neurons"]
+        if not n_cells or any(
+            sub["S"].ndim != 2 or sub["S"].shape != (len(sub["t"]), n_cells)
+            or len(sub["x"]) != len(sub["t"]) or len(sub["y"]) != len(sub["t"])
+            or not np.isfinite(sub["t"]).all() or np.any(np.diff(sub["t"]) <= 0)
+            for sub in subsessions
+        ):
+            raise ValueError("El merged tiene cuadros o columnas de neuronas incompatibles entre fases.")
+        common_neurons = np.arange(n_cells)
+        columns_per_sub = [common_neurons] * len(subsessions)
+        mapping = data.get("mapping")
+        if mapping is not None:
+            common_neurons = get_common_neurons(mapping)
+            columns_per_sub = [mapping_columns(mapping, common_neurons, i, n_cells)
+                               for i in range(len(subsessions))]
+        print(f"  [Merged] Posición y {signal_name} del mismo archivo, sin realinear cuadros.", flush=True)
     if caliali_dir:
         caliali_path = find_caliali_traces_path(caliali_dir, animal, session_file, day_name)
         if caliali_path:
@@ -291,6 +313,7 @@ def process_session(animal, session_file, data_dir=None, out_dir="results",
                 _process_local_only(animal, subsessions, session_out, phases)
                 return
 
+    os.makedirs(session_out, exist_ok=True)
     if len(common_neurons) == 0:
         if data["type"] == "merged":
             print("  Sin IDs comunes a todas las fases; mapas locales por fase.", flush=True)
@@ -395,10 +418,13 @@ def is_dlc_defect_session(animal, session_file, day_name=""):
 
 def process_all(data_dir=None, out_dir=None, animal=None, session_file=None,
                 exclude_day_names=None, include_dlc_defects=False, caliali_dir=None,
-                overwrite=False, signal="S", run_name=None):
+                overwrite=False, signal="S", run_name=None, merged_input=False):
+    if merged_input and (caliali_dir or signal not in {"C", "S"}):
+        raise ValueError("El modo merged usa solo act.C o act.S, sin una segunda fuente de calcio.")
     sig_clean = signal.replace(".", "_")
     if out_dir is None:
-        base_folder = "Mapas_por_tipo_caliali" if caliali_dir else "Mapas_por_tipo"
+        base_folder = "Mapas_por_tipo_merged" if merged_input else (
+            "Mapas_por_tipo_caliali" if caliali_dir else "Mapas_por_tipo")
         if sig_clean != "S":
             base_folder += "_{}".format(sig_clean)
         if run_name:
@@ -411,6 +437,8 @@ def process_all(data_dir=None, out_dir=None, animal=None, session_file=None,
         session for session in list_sessions(data_dir=data_dir)
         if (animal is None or session["animal"] == animal)
         and (session_file is None or session["session_file"] == session_file)
+        and (not merged_input or (session["animal"] in MERGED_ANIMALS
+                                 and session["session_file"].endswith("_merged.mat")))
     ]
     categorized = []
     for session in sessions:
@@ -428,7 +456,7 @@ def process_all(data_dir=None, out_dir=None, animal=None, session_file=None,
                 flush=True,
             )
             continue
-        if not include_dlc_defects and is_dlc_defect_session(session["animal"], session["session_file"], day_name):
+        if not merged_input and not include_dlc_defects and is_dlc_defect_session(session["animal"], session["session_file"], day_name):
             print(
                 "[EXCLUIDA POR DLC DEFECTUOSO] {} / {} (day_name={}): Saltos anomalos de DeepLabCut hacia punto fijo del campo. Omitida del batch de place fields (usar generar_diagnostico_dlc_excluidos.py).".format(
                     session["animal"], session["session_file"], day_name
@@ -451,8 +479,11 @@ def process_all(data_dir=None, out_dir=None, animal=None, session_file=None,
                 caliali_dir=caliali_dir,
                 overwrite=overwrite,
                 signal_name=signal,
+                merged_input=merged_input,
             )
         except Exception as error:
+            if merged_input:
+                raise
             print(
                 "[OMITIDA] {} / {}: {}".format(
                     session["animal"], session["session_file"], error
@@ -479,6 +510,8 @@ def main():
     parser.add_argument("--animal", help="Procesar solamente un animal")
     parser.add_argument("--session", dest="session_file", help="Procesar solamente un archivo .mat")
     parser.add_argument("--data-dir", default=None, help="Carpeta con las carpetas de animales (ej. DataBase)")
+    parser.add_argument("--merged-input", action="store_true",
+                        help="Usar posición y calcio del mismo merged actualizado de R004, R005 o R006")
     parser.add_argument(
         "--caliali-dir", default=None,
         help="Carpeta raiz de GDi para integrar trazas unificadas de CaliAli (ej. /mnt/NAS/Miniscopes/Reg_CA1/GDi)",
@@ -519,6 +552,7 @@ def main():
         overwrite=args.overwrite,
         signal=args.signal,
         run_name=args.run_name,
+        merged_input=args.merged_input,
     )
 
 

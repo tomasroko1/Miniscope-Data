@@ -1,0 +1,66 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "Mapas espaciales · merged",
+  "annotation": "Lee posición DeepLabCut y calcio de un mismo archivo merged de DataBase por sesión para R004, R005 y R006.",
+  "steps": {
+    "0": {
+      "id": 0,
+      "label": "Referencia al merged del NAS",
+      "name": "Input dataset",
+      "type": "data_input",
+      "tool_id": null,
+      "tool_version": null,
+      "annotation": "JSON opcional del historial. Si queda vacío, se usa la fuente registrada en DataBase.",
+      "tool_state": "{\"name\": \"Referencia al merged del NAS\", \"optional\": true, \"format\": [\"json\"]}",
+      "input_connections": {},
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "json"
+        }
+      ],
+      "position": {
+        "left": 40,
+        "top": 130
+      },
+      "workflow_outputs": []
+    },
+    "1": {
+      "id": 1,
+      "label": "Leer el merged y generar mapas",
+      "annotation": "El clúster abre el .mat de la sesión en el NAS, lee posición y calcio del mismo archivo y devuelve los mapas PNG al historial.",
+      "name": "Batch de mapas de actividad espacial",
+      "type": "tool",
+      "tool_id": "miniscope_main_map_batch",
+      "content_id": "miniscope_main_map_batch",
+      "tool_version": "2.0.0",
+      "tool_state": "{\"merged\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"signal\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"animal\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"session\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"output_folder\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"run_name\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\"}",
+      "input_connections": {
+        "merged": {
+          "id": 0,
+          "output_name": "output"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mapas",
+          "type": "png",
+          "collection_type": "list"
+        }
+      ],
+      "position": {
+        "left": 380,
+        "top": 130
+      },
+      "workflow_outputs": [
+        {
+          "label": "Mapas por neurona",
+          "output_name": "mapas"
+        }
+      ]
+    }
+  }
+}

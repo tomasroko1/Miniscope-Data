@@ -1,0 +1,6 @@
+{
+  "session": "R005_T1_SD_VEH",
+  "tracking": "/mnt/NAS/Miniscopes/Reg_CA1/DataBase/R005/2026_06_19_merged.mat",
+  "calcium": "/mnt/NAS/Miniscopes/Reg_CA1/GDi/R005_M5_26/T1_SD_VEH_2026_06_19/CaliAli_results/CaliAli_traces_R005_M5_26_T1_SD_VEH_2026_06_19.mat",
+  "calcium_smin3": "/mnt/NAS/Tomas/Miniscope-Data/temp/redeconv_smin3_sesiones_20261113/R005/T1_SD_VEH/CaliAli_results/CaliAli_traces_R005_M5_26_T1_SD_VEH_2026_06_19.mat"
+}

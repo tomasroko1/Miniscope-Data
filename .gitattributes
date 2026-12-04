@@ -1,0 +1,2 @@
+/run_caliali_batch.sh text eol=lf
+/Galaxy/server/start.sh text eol=lf

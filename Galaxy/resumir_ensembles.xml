@@ -1,0 +1,22 @@
+<tool id="miniscope_resumir_ensembles" name="Resumir ensembles" version="0.1.0" profile="24.0">
+    <description>y generar un informe por fase</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/galaxy_steps.py' resumir
+            --entradas '$entradas' --salidas '$informe'
+    ]]></command>
+    <configfiles>
+        <inputs name="entradas" data_style="paths"/>
+    </configfiles>
+    <inputs>
+        <param name="fases" type="data" format="csv" label="Fases preparadas"/>
+        <param name="actividad" type="data" format="csv" label="Actividad preparada"/>
+        <param name="senal" type="text" optional="false" value="S original de CaliAli" label="Procedencia de la señal">
+            <sanitizer sanitize="false"/>
+            <validator type="empty_field"/>
+        </param>
+    </inputs>
+    <outputs>
+        <data name="informe" format="txt" label="Informe de ensembles (.md)"/>
+    </outputs>
+    <help>Resume la detección por fase y calcula la tabla de actividad de los grupos globales con el resumidor de Miniscope.</help>
+</tool>

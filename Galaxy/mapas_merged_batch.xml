@@ -1,0 +1,30 @@
+<tool id="miniscope_main_map_batch" name="Batch de mapas de actividad espacial" version="2.0.0" profile="24.0">
+    <description>usa un archivo merged de posición y calcio por sesión</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/production_maps.py' client '$config' mapas_png
+    ]]></command>
+    <configfiles><inputs name="config" data_style="paths"/></configfiles>
+    <inputs>
+        <param name="merged" type="data" format="json" optional="true" label="Referencia al merged del NAS"
+               help="JSON opcional. Si no se selecciona, se usa DataBase y el filtro de animal y sesión."/>
+        <param name="signal" type="select" label="Señal">
+            <option value="S">S</option>
+            <option value="C">C</option>
+        </param>
+        <param name="animal" type="select" label="Animal">
+            <option value="all">R004, R005 y R006</option>
+            <option value="R004">R004</option>
+            <option value="R005">R005</option>
+            <option value="R006">R006</option>
+        </param>
+        <param name="session" type="text" label="Archivo de sesión" optional="true" help="Ejemplo: 2026_06_24_merged.mat. Si lo completás, elegí un animal."/>
+        <param name="output_folder" type="text" optional="true" label="Carpeta de salida en el NAS" help="Ruta relativa dentro de /mnt/NAS/Tomas/Miniscope-Data/results."/>
+        <param name="run_name" type="text" optional="true" label="Nombre de la corrida"/>
+    </inputs>
+    <outputs>
+        <collection name="mapas" type="list" format="png" label="Mapas por neurona">
+            <discover_datasets pattern="(?P&lt;designation&gt;.+)\.png" format="png" directory="mapas_png"/>
+        </collection>
+    </outputs>
+    <help>Usa pos.x, pos.y, act.t y act.C o act.S del mismo archivo. La procedencia y el log quedan junto a los PNG en el NAS.</help>
+</tool>

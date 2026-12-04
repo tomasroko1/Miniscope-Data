@@ -32,7 +32,7 @@ def list_sessions(data_dir=None):
             })
     return sessions
 
-def load_session(animal, session_file, data_dir=None):
+def load_session(animal, session_file, data_dir=None, signal_name="S"):
     # carga el .mat file y devuelve un diccionario con los datos ordenados de la session.
     if data_dir is None:
         data_dir = get_data_dir()
@@ -48,6 +48,10 @@ def load_session(animal, session_file, data_dir=None):
     pos = d['pos']
     act = d['act']
     sess = d.get('sess', None)
+    signal_name = "C_raw" if signal_name == "C.raw" else signal_name
+    if not hasattr(act, signal_name):
+        raise ValueError(f"{fpath} no contiene act.{signal_name}")
+    activity = getattr(act, signal_name)
 
     x_raw = np.asarray(pos.x)
     is_merged = x_raw.dtype == object or (x_raw.ndim == 1 and isinstance(x_raw[0], np.ndarray))
@@ -60,7 +64,7 @@ def load_session(animal, session_file, data_dir=None):
         
         ## TODO chequear este 0.05, me depende de los frames del registro!
         t = np.asarray(act.t, dtype=float) if hasattr(act, 't') else np.arange(len(x)) * 0.05
-        S = np.asarray(act.S, dtype=float)
+        S = np.asarray(activity, dtype=float)
         
         if S.ndim == 1:
             S = S.reshape(-1, 1)
@@ -88,7 +92,7 @@ def load_session(animal, session_file, data_dir=None):
             sy = np.asarray(pos.y[i], dtype=float)
             sv = np.asarray(pos.v[i], dtype=float) if hasattr(pos, 'v') else None
             st = np.asarray(act.t[i], dtype=float) if hasattr(act, 't') else np.arange(len(sx)) * 0.05
-            sS = np.asarray(act.S[i], dtype=float)
+            sS = np.asarray(activity[i], dtype=float)
             if sS.ndim == 1:
                 sS = sS.reshape(-1, 1)
 

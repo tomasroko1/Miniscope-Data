@@ -1,0 +1,11 @@
+<tool id="miniscope_fuentes_mapas" name="Fuentes de mapas" version="0.1.0" profile="24.0">
+    <description>registra posición XY y trazas de R005 T1 en el NAS</description>
+    <command detect_errors="exit_code"><![CDATA[
+        cp '$__tool_directory__/fuente_r005_t1.json' '$source'
+    ]]></command>
+    <inputs/>
+    <outputs>
+        <data name="source" format="json" label="R005 T1 · Fuentes del NAS"/>
+    </outputs>
+    <help>Identifica las fuentes registradas para generar mapas. El JSON contiene las rutas de origen del NAS.</help>
+</tool>

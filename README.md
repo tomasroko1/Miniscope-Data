@@ -30,9 +30,7 @@ pip install -r requirements.txt
 
 ## Uso
 
-Los scripts leen la trayectoria desde `DataBase` y la actividad de calcio desde `GDi` (CaliAli):
-- **Trayectoria:** `/mnt/NAS/Miniscopes/Reg_CA1/DataBase`
-- **CaliAli:** `/mnt/NAS/Miniscopes/Reg_CA1/GDi`
+El batch del clúster lee posición de DeepLabCut, tiempo y calcio del mismo `*_merged.mat` en `/mnt/NAS/Miniscopes/Reg_CA1/DataBase/<animal>/`. Está habilitado para R004, R005 y R006. Los archivos actualizados contienen `act.S` y `act.C`, y el batch usa los cuadros tal como están en el merged.
 
 ### 1. Ejecución mediante el script en el cluster
 
@@ -42,11 +40,11 @@ El script `./run_caliali_batch.sh` detecta automáticamente el entorno de Python
 # Correr todo el lote completo con señal S (actividad deconvolucionada)
 ./run_caliali_batch.sh
 
-# Correr todo el lote con fluorescencia cruda continua (C_raw)
-./run_caliali_batch.sh --signal C_raw
+# Correr el lote con la traza de calcio denoised (C)
+./run_caliali_batch.sh --signal C
 
 # Correr solo un animal y una sesión específica (ej. para probar)
-./run_caliali_batch.sh --signal C_raw --animal R006 --session 2026_06_16_merged.mat
+./run_caliali_batch.sh --signal C --animal R006 --session 2026_06_16_merged.mat
 
 # Asignar un nombre/sufijo personalizado a la carpeta de salida
 ./run_caliali_batch.sh --signal S --run-name nueva_version
@@ -60,7 +58,7 @@ El script `./run_caliali_batch.sh` detecta automáticamente el entorno de Python
 ```bash
 python run_batch.py \
     --data-dir /mnt/NAS/Miniscopes/Reg_CA1/DataBase \
-    --caliali-dir /mnt/NAS/Miniscopes/Reg_CA1/GDi \
+    --merged-input \
     --signal S \
     --animal R005 \
     --session 2026_06_18_merged.mat

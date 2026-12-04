@@ -1,0 +1,9 @@
+runners:
+  local:
+    load: galaxy.jobs.runners.local:LocalJobRunner
+    workers: 2
+execution:
+  default: local
+  environments:
+    local:
+      runner: local

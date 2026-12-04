@@ -1,0 +1,33 @@
+<tool id="miniscope_generar_mapas" name="Generar mapas de actividad" version="0.1.0" profile="24.0">
+    <description>para R005 T1 con trayectorias de DataBase y trazas CaliAli</description>
+    <command detect_errors="exit_code"><![CDATA[
+        python3 '$__tool_directory__/map_client.py'
+            --source '$source' --signal '$signal' --selection '$selection' --neuron '$neuron'
+            --preview '$figura' --bundle '$mapas' --provenance '$provenance'
+    ]]></command>
+    <inputs>
+        <param name="source" type="data" format="json" label="Fuentes del NAS"/>
+        <param name="signal" type="select" label="Señal">
+            <option value="original">S original de CaliAli</option>
+            <option value="smin3">S redeconvolucionada, smin −3</option>
+            <option value="C_raw">C_raw</option>
+            <option value="C">C denoised</option>
+        </param>
+        <param name="selection" type="select" label="Alcance">
+            <option value="one">Una neurona</option>
+            <option value="all">Las 293 neuronas registradas</option>
+        </param>
+        <param name="neuron" type="integer" min="0" max="292" value="22" label="ID de neurona (también elige la vista previa del lote)"/>
+    </inputs>
+    <outputs>
+        <data name="figura" format="png" label="R005 T1 · Vista previa del mapa"/>
+        <data name="mapas" format="zip" label="R005 T1 · Mapas de actividad"/>
+        <data name="provenance" format="json" label="R005 T1 · Fuentes y parámetros"/>
+    </outputs>
+    <help><![CDATA[
+Genera los mapas espaciales de OF1, Sample, Test y OF2 con el código del repositorio Miniscope-Data.
+
+El piloto está fijado a R005 T1 (19 jun 2026). Lee posición de DataBase y señal de CaliAli desde el NAS.
+Los resultados incluyen las rutas de origen y la interpolación aplicada si difiere el número de cuadros.
+    ]]></help>
+</tool>

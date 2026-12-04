@@ -1,0 +1,77 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "Miniscope · Deconvolución y ensambles",
+  "annotation": "Primer día de objetos. Seleccioná animal y modelo FOOPSI. La salida S se conecta a Stoixeion.",
+  "steps": {
+    "0": {
+      "id": 0,
+      "name": "Generar S y figura",
+      "label": "Deconvolución FOOPSI",
+      "type": "tool",
+      "tool_id": "miniscope_generar_s",
+      "content_id": "miniscope_generar_s",
+      "tool_version": "0.1.0",
+      "tool_state": "{\"animal\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"model\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\",\"smin\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\"}",
+      "inputs": [],
+      "input_connections": {},
+      "outputs": [
+        {
+          "name": "reference",
+          "type": "json"
+        },
+        {
+          "name": "preview",
+          "type": "png"
+        }
+      ],
+      "workflow_outputs": [
+        {
+          "label": "Vectores S en el NAS",
+          "output_name": "reference"
+        },
+        {
+          "label": "Comparación de trazas",
+          "output_name": "preview"
+        }
+      ],
+      "position": {
+        "left": 40,
+        "top": 110
+      }
+    },
+    "1": {
+      "id": 1,
+      "name": "Detectar ensambles",
+      "label": "Stoixeion",
+      "type": "tool",
+      "tool_id": "miniscope_ensembles_desde_s",
+      "content_id": "miniscope_ensembles_desde_s",
+      "tool_version": "0.1.0",
+      "tool_state": "{\"reference\":\"{\\\"__class__\\\":\\\"RuntimeValue\\\"}\"}",
+      "inputs": [],
+      "input_connections": {
+        "reference": {
+          "id": 0,
+          "output_name": "reference"
+        }
+      },
+      "outputs": [
+        {
+          "name": "summary",
+          "type": "csv"
+        }
+      ],
+      "workflow_outputs": [
+        {
+          "label": "Ensambles por fase y global",
+          "output_name": "summary"
+        }
+      ],
+      "position": {
+        "left": 380,
+        "top": 110
+      }
+    }
+  }
+}

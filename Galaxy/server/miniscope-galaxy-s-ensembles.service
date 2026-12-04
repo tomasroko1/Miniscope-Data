@@ -1,0 +1,11 @@
+[Unit]
+Description=Deconvolución y Stoixeion de Miniscope-Data para Galaxy
+
+[Service]
+ExecStart=/mnt/NAS/Tomas/Miniscope-Data/temp/ensembles_caliali_20261105/env/bin/python /mnt/NAS/Tomas/Miniscope-Data/Galaxy/s_ensembles.py worker %h/.local/share/miniscope-galaxy/state/s-ensembles.sock
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target
